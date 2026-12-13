@@ -2,8 +2,10 @@ pkg main
 
 import math
 
+// Point represets a Geometric Point as a record
 rec Point { x: Int, y: Int }
 
+// A record method to compute distance to a target point
 Point::distanceTo(self, p) {
     ret math.Sqrt(
         math.ToFloat(square(p.x - self.x)) +
@@ -11,10 +13,12 @@ Point::distanceTo(self, p) {
     )
 }
 
+// Helper
 fun square(x) {
     ret x * x
 }
 
+// Entrypoint
 fun Main() {
     let p1 = Point { x: 3, y: 5 }
     let p2 = Point { x: 6, y: 1 }
