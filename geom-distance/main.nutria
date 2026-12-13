@@ -1,0 +1,23 @@
+pkg main
+
+import math
+
+rec Point { x: Int, y: Int }
+
+Point::distanceTo(self, p) {
+    ret math.Sqrt(
+        math.ToFloat(square(p.x - self.x)) +
+        math.ToFloat(square(p.y - self.y))
+    )
+}
+
+fun square(x) {
+    ret x * x
+}
+
+fun Main() {
+    let p1 = Point { x: 3, y: 5 }
+    let p2 = Point { x: 6, y: 1 }
+
+    Println(p1.distanceTo(p2))
+}
