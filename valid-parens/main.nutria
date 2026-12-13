@@ -1,36 +1,31 @@
 pkg main
 
-import collections/list
+import (
+    collections/list
+)
 
 fun Main() {
-    Print(IsValidParens("({[]})"))
+    Println(IsValidParens("({[]})"))
 }
 
-fun IsValidParens(in: String) {
-    let items = []
+fun IsValidParens(input: String) {
+    let expected = []
 
-    let symbols = {
-        "[": "]",
-        "{": "}",
-        "(": ")"
-    }
-
-    for i := in {
-        if i == "{" || i == "[" || i == "{" || i == "(" {
-            list.Append(items, i)
-            continue
-        }
-        if i == "}" || i == "]" || i == "}" || i == ")" {
-            if Len(items) > 0 {
-                let val = list.Pop(items)
-                if i != symbols[val] {
-                    ret false
+    for ch := input {
+        match ch {
+            case "(" { list.Append(expected, ")") }
+            case "[" { list.Append(expected, "]") }
+            case "{" { list.Append(expected, "}") }
+            else {
+                if ch == ")" || ch == "]" || ch == "}" {
+                    // Short-circuit before Pop when the stack is empty.
+                    if Len(expected) == 0 || list.Pop(expected) != ch {
+                        ret false
+                    }
                 }
             }
         }
     }
 
-    if Len(items) > 0 { ret false }
-
-    ret true
+    ret Len(expected) == 0
 }
