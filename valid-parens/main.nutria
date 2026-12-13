@@ -1,0 +1,38 @@
+pkg main
+
+import collections/list
+
+fun Main() {
+    Print(IsValidParens("({[]})"))
+}
+
+fun IsValidParens(in: String) {
+    let items = []
+
+    let symbols = {
+        "[": "]",
+        "{": "}",
+        "(": ")"
+    }
+
+    for i := in {
+        if i == "{" || i == "[" || i == "{" || i == "(" {
+            list.Append(items, i)
+            continue
+        }
+        if i == "}" || i == "]" || i == "}" || i == ")" {
+            match list.TryPop(items) {
+                ok(val) {
+                    if i != symbols[val] {
+                        ret false
+                    }
+                }
+                err(code, _) { ret false }
+            }
+        }
+    }
+
+    if Len(items) > 0 { ret false }
+
+    ret true
+}
