@@ -1,0 +1,40 @@
+pkg main
+
+import (
+    io/text
+    strconv
+    collections/dict
+    collections/list
+)
+
+
+fun Main() {
+    let counts = {}
+    let firstSeen = []
+    for l := text.Lines("adv1.txt") {
+        let num = strconv.ParseInt(l)
+        let count = dict.Get(counts, num, 0)
+        if count == 0 {
+            list.Append(firstSeen, num)
+        }
+        counts[num] = count + 1
+    }
+
+    let entries = []
+    for num := firstSeen {
+        list.Append(entries, [counts[num], num])
+    }
+
+    let sortedEntries = list.Sorted(entries, comesAfter)
+
+    let res = 1
+    for entry := list.Slice(sortedEntries, 0, 3) {
+        res *= entry[1]
+    }
+
+    Println(res)
+}
+
+fun comesAfter(a: List, b: List) Bool {
+    ret a[0] > b[0]
+}
